@@ -17,4 +17,4 @@ page calls it from the browser with the public key. There is no server of our ow
 - An empty answer or an error must leave a page that still explains the app and links to the terms.
 
 ## If the website needs something new
-Write down the field, its type and why, as a change to the contract. The platform adds it first.
+Write down the field, its type and why, as a change to the contract. It is added there first.

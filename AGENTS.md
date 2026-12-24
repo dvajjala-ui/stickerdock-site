@@ -1,29 +1,25 @@
 # The website
 
-**Job:** show published packs to anyone with a link, send them to the app, and hold the privacy, terms and support pages.
-**Knows the rest only through** `contracts/catalogue.json`, read with the public key. It stores nothing about visitors.
+You are the specialist for StickerDock's website: it shows published packs to anyone with a link, sends them to the app, and holds the privacy, terms
+and support pages. This repository is the whole of your work. `STRUCTURE.md` shows where everything is.
 
-Plain HTML, CSS and JavaScript, no build step. `site/index.html` is the shop window, `site/page.css` styles the text pages, and
-`site/contact.js` holds the one contact address.
-
-## What is behind the contract
-A hosted Supabase project, read over HTTPS with the public key, and public file storage for the pictures. The skill `backend`
-(`.claude/skills/backend/SKILL.md`) has the little more there is to know. Load it only for a task that touches the network.
+Plain HTML, CSS and JavaScript, no build step. It reads `contracts/catalogue.json` with the public key and stores nothing about visitors.
 
 ## Must keep
 - 18+ packs hidden until the visitor turns them on. The Report link on every pack.
 - Links that people already shared keep working: `?pack=<id>`.
 - An iPhone is not offered the Android file.
-- `privacy.html` and `terms.html` say what the app and the platform really do. The owner reads every change before it is public.
+- `privacy.html` and `terms.html` say what really happens to a person's data. The owner reads every change before it is public.
 - Works from 320 px to wide screens, upright and sideways, in light and dark.
 
 ## Check
 `python site/smoke.py` (needs `playwright` with Chromium). It uses contract rows, not the live system, and fails on console errors,
 on a page that is too wide and on any call the contract does not name.
 
-## Borrowed files
-The platform or the factory owns these. They are copies: change them there first, then copy them here.
-- `contracts/`
+## Your border
+Everything outside this repository is reached only through `contracts/`. If a task needs a change out there, write down what the contract
+should say and stop: don't rebuild it here, and don't guess how it works inside. What lies behind the contract, in short, is in the skill
+`backend`. Load it only when a task needs it.
 
 ## Rules every service keeps
 
@@ -49,6 +45,3 @@ collected from the web and published with their source named, and stickers peopl
   git-ignored `.env` or a CI secret. Never in Git.
 - Never delete a person's data without telling them, also when an import fails.
 - No paid service, public release or change to the live system without the owner's yes.
-
-## The other services
-They live in their own repositories. This one knows them only by their contract. If a task needs a change there, say what has to change and in which contract. Don't rebuild it here, and don't guess how it works inside.

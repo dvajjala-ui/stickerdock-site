@@ -1,4 +1,5 @@
 # StickerDock's website
 
-One service of StickerDock. Start with [AGENTS.md](AGENTS.md): its job, what it may know of the others, and how to check it.
-What passes between the services is in [contracts/](contracts/README.md).
+- [STRUCTURE.md](STRUCTURE.md): what it does, where everything is, how to set it up and release it.
+- [AGENTS.md](AGENTS.md): the rules for working on it, for people and for assistants.
+- [contracts/](contracts/README.md): what it promises, or may use, outside this repository.
