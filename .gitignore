@@ -1,0 +1,43 @@
+# Secrets and local machine config — never commit
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+local.properties
+service-account*.json
+
+# Build output
+**/build/
+**/.gradle/
+**/.kotlin/
+*.apk
+*.aab
+*.ipa
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+
+# Local evidence / scratch (large or personal)
+work/
+device-facts*.txt
+
+# Release output (tools/release.ps1)
+dist/
+
+# Coverage artifacts
+.coverage
+htmlcov/

@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StickerDock — Hinglish WhatsApp sticker packs</title>
+<meta name="description" content="Fresh Hinglish & Bollywood reaction sticker packs for WhatsApp — reactions, memes, movies, songs and daily moods. Free, updated daily.">
+<meta name="theme-color" content="#241b11">
+<meta property="og:title" content="StickerDock — Hinglish WhatsApp stickers">
+<meta property="og:description" content="Fresh Hinglish & Bollywood reaction sticker packs for WhatsApp. Free, updated daily.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StickerDock — Hinglish WhatsApp stickers">
+<meta name="twitter:description" content="Fresh Hinglish & Bollywood reaction sticker packs for WhatsApp. Free, updated daily.">
+<meta name="twitter:image" content="og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23241b11'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2.5' fill='%23e04a28'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap">
+<script>try{var _t=localStorage.getItem("sd-theme");if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
+<style>
+  /* Sticker Press identity (matches the app): cream paper, ink, vermilion accent. Layout: hero → sticky
+     search/filter bar → tabbed grid; pack opens a bottom sheet. */
+  :root {
+    --bg: #fbf4e7; --panel: #fffbf3; --ink: #2c2217; --muted: #7c6e58; --line: #e1d0b2;
+    --volt: #e04a28; --volt-ink: #fff7ef;
+    --shadow: 0 1px 2px rgba(36,27,17,.07), 0 8px 24px rgba(36,27,17,.10);
+    --display: "Fraunces", "Hanken Grotesk", Georgia, serif;
+    --body: "DM Sans", system-ui, -apple-system, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #201a12; --panel: #2f271d; --ink: #f3e9d7; --muted: #c6b7a0; --line: #42372a;
+    --volt: #ff8a66; --volt-ink: #511806;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.45); color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --bg: #201a12; --panel: #2f271d; --ink: #f3e9d7; --muted: #c6b7a0; --line: #42372a;
+    --volt: #ff8a66; --volt-ink: #511806;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.45); color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left,0px)); padding-right: max(16px, env(safe-area-inset-right,0px)); }
+
+  /* Hero */
+  .hero { background: var(--ink); color: #f3efe2; padding-block: 30px 26px; }
+  .hero .top { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+  .brand { display: flex; align-items: baseline; gap: 9px; font-family: var(--display); font-weight: 800; font-size: 1.4rem; letter-spacing: -.02em; }
+  .brand .dot { width: 11px; height: 11px; border-radius: 3px; background: var(--volt); transform: translateY(-1px); }
+  .nav { margin-left: auto; display: flex; gap: 18px; align-items: center; font-weight: 600; font-size: .9rem; }
+  .nav a { color: #d8d4c4; text-decoration: none; }
+  .nav a:hover { color: var(--volt); }
+  .themebtn { font: inherit; font-size: 1.1rem; line-height: 1; background: rgba(255,255,255,.08); color: #d8d4c4; border: 0; border-radius: 999px; width: 34px; height: 34px; cursor: pointer; }
+  .themebtn:hover { color: var(--volt); }
+  .skel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .skel .sk { background: linear-gradient(90deg, var(--line) 25%, color-mix(in srgb, var(--line) 50%, transparent) 50%, var(--line) 75%); background-size: 200% 100%; animation: shimmer 1.3s linear infinite; }
+  .skel .sk.cov { aspect-ratio: 1; } .skel .sk.ln { height: 12px; margin: 10px 12px; border-radius: 6px; } .skel .sk.ln2 { width: 60%; }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .skel .sk { animation: none; } }
+  .headline { font-family: var(--display); font-weight: 800; font-size: clamp(1.9rem, 6vw, 3.4rem); line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; margin: 0 0 12px; max-width: 16ch; }
+  .headline em { color: var(--volt); font-style: normal; }
+  .tagline { color: #cfccbe; font-size: clamp(1rem, 2.5vw, 1.15rem); max-width: 54ch; margin: 0 0 22px; }
+  .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { font: inherit; font-weight: 700; cursor: pointer; border: 0; border-radius: 999px; padding: 11px 22px; background: var(--volt); color: var(--volt-ink); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+  .btn.ghost { background: transparent; color: #f3efe2; border: 1px solid rgba(255,255,255,.25); }
+  .btn:hover { filter: brightness(1.05); }
+
+  /* Sticky controls */
+  .controls { position: sticky; top: 0; z-index: 15; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding-block: 12px; }
+  .controls .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .search { flex: 1 1 240px; display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; min-width: 0; }
+  .search input { flex: 1; border: 0; background: none; color: inherit; font: inherit; outline: none; min-width: 0; }
+  .search svg { flex: none; opacity: .5; }
+  .tabs { display: flex; gap: 4px; background: var(--line); padding: 3px; border-radius: 999px; }
+  .tabs button { font: inherit; font-weight: 600; font-size: .85rem; color: var(--muted); background: none; border: 0; padding: 7px 15px; border-radius: 999px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+  .adult { display: inline-flex; align-items: center; gap: 7px; font-size: .82rem; font-weight: 600; cursor: pointer; user-select: none; }
+  .adult input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .toggle { width: 38px; height: 22px; border-radius: 999px; background: var(--line); position: relative; transition: background .15s; flex: none; }
+  .toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: transform .15s; }
+  .adult input:checked + .toggle { background: var(--volt); }
+  .adult input:checked + .toggle::after { transform: translateX(16px); }
+  .adult input:focus-visible + .toggle { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .cats { display: flex; gap: 7px; overflow-x: auto; padding-top: 10px; scrollbar-width: none; }
+  .cats::-webkit-scrollbar { display: none; }
+  .cats button { flex: none; font: inherit; font-size: .8rem; font-weight: 600; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px; cursor: pointer; }
+  .cats button[aria-pressed="true"] { background: var(--volt); color: var(--volt-ink); border-color: var(--volt); }
+
+  main { padding-block: 22px 56px; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .packgrid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; margin: 0; }
+  .thumb { aspect-ratio: 1; display: grid; place-items: center; padding: 10px; background: repeating-conic-gradient(var(--line) 0% 25%, transparent 0% 50%) 50% / 18px 18px; }
+  .thumb img { max-height: 100%; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,.18)); }
+  .tmeta { padding: 9px 11px 11px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .cap { font-weight: 600; font-size: .9rem; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .row2 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .chip { font-size: .64rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: var(--line); color: var(--muted); }
+  .chip.volt { background: var(--volt); color: var(--volt-ink); }
+  .chip.new { background: #241b11; color: #ff8a66; } /* dark pill + coral reads on both themes */
+  .chip.adult { background: #ffe1e1; color: #8a1c1c; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip.adult { background: #3a1414; color: #ffb4b4; } }
+  :root[data-theme="dark"] .chip.adult { background: #3a1414; color: #ffb4b4; }
+  .sheet .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 4px; }
+  .sheet .actions .btn { padding: 10px 18px; }
+  .sheet .btn.ghost { color: var(--ink); border-color: var(--muted); } /* .ghost is drawn for the dark header */
+  .pack { cursor: pointer; text-align: left; font: inherit; color: inherit; padding: 0; }
+  /* Covers are square stickers: shown whole, so the words on them are never cut. */
+  .pack .cover { aspect-ratio: 1; background: var(--line); }
+  .pack .cover img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .pack .pmeta { padding: 12px 13px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .pack h3 { font-family: var(--display); font-weight: 700; font-size: 1.05rem; margin: 0; letter-spacing: -.01em; }
+  .pack p { margin: 0; color: var(--muted); font-size: .85rem; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+  .state { text-align: center; padding: 52px 18px; border: 1px dashed var(--line); border-radius: 18px; background: var(--panel); }
+  .state h2 { font-family: var(--display); font-weight: 700; font-size: 1.3rem; margin: 0 0 8px; }
+  .state p { color: var(--muted); max-width: 48ch; margin: 0 auto 18px; }
+  .spin { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--ink); margin: 44px auto; animation: sp .8s linear infinite; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+
+  /* how-to band */
+  .how { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 40px; }
+  .how h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.4rem,3.5vw,2rem); letter-spacing: -.02em; margin: 0 0 24px; text-wrap: balance; }
+  .steps { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .step { display: flex; flex-direction: column; gap: 6px; }
+  .step .n { font-family: var(--display); font-weight: 800; font-size: 1.1rem; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--volt); color: var(--volt-ink); }
+  .step h3 { margin: 4px 0 0; font-size: 1.02rem; }
+  .step p { margin: 0; color: var(--muted); font-size: .9rem; }
+  .why { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 20px; }
+  .why .card { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .why h3 { margin: 0 0 5px; font-size: 1rem; }
+  .why p { margin: 0; color: var(--muted); font-size: .88rem; }
+
+  footer { padding-block: 30px; color: var(--muted); font-size: .82rem; }
+  footer .wrap { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  footer a { color: inherit; }
+
+  .sheet-bg { position: fixed; inset: 0; background: rgba(10,10,6,.55); display: grid; place-items: end center; z-index: 30; }
+  .sheet { background: var(--bg); width: 100%; max-width: 680px; max-height: 88vh; max-height: 88dvh; overscroll-behavior: contain; border-radius: 20px 20px 0 0; overflow: auto; box-shadow: 0 -10px 40px rgba(0,0,0,.3); padding: 20px max(16px, env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px)); }
+  .sheet .head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .sheet .head > div:first-child { flex: 1; min-width: 0; }
+  .sheet h2 { font-family: var(--display); font-weight: 800; font-size: 1.4rem; margin: 0; letter-spacing: -.02em; }
+  .sheet .note { color: var(--muted); font-size: .85rem; margin: 10px 0 14px; }
+  .sheet .note a { color: inherit; }
+  .close { margin-left: auto; flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-size: 1.05rem; cursor: pointer; }
+  .sheet .head .copy { color: var(--ink); background: transparent; border: 1px solid var(--line); font-weight: 600; font-size: .82rem; }
+  [hidden] { display: none !important; }
+
+  /* The search bar stays on top, so a link to a section must stop below it. */
+  #how, #why { scroll-margin-top: 124px; }
+  #catalog { scroll-margin-top: 0; }
+  body.sheet-open { overflow: hidden; }
+
+  /* Fingers: 40px targets. */
+  @media (max-width: 760px), (pointer: coarse) {
+    .nav a { padding-block: 10px; }
+    .themebtn, .close { width: 40px; height: 40px; }
+    .search { padding-block: 0; }
+    .search input { min-height: 42px; font-size: 16px; } /* 16px: Safari zooms into smaller fields */
+    .tabs button { min-height: 38px; }
+    .adult { min-height: 40px; }
+    .cats button { min-height: 38px; padding-inline: 14px; }
+    .sheet .head .copy { min-height: 40px; }
+    .sheet .report, footer a { display: inline-block; padding-block: 9px; }
+  }
+  /* Phones: two packs side by side, as in the app. */
+  @media (max-width: 560px) {
+    .hero { padding-block: 18px 22px; }
+    .hero .top { margin-bottom: 20px; }
+    .nav { gap: 14px; white-space: nowrap; }
+    .nav a[href="#how"] { display: none; } /* "Add to WhatsApp" below goes there */
+    .packgrid, .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .pack .pmeta { padding: 10px 11px 12px; }
+    .pack h3 { font-size: .98rem; overflow-wrap: anywhere; }
+    .how { padding-block: 30px; }
+  }
+  /* A phone on its side is about 390px high: the bar must not keep a third of it. */
+  @media (max-height: 500px) {
+    .hero { padding-block: 16px 20px; }
+    .hero .top { margin-bottom: 14px; }
+    .controls { position: static; }
+    #how, #why { scroll-margin-top: 0; }
+    .sheet { max-height: 96vh; max-height: 96dvh; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <span class="brand"><span class="dot"></span>StickerDock</span>
+      <nav class="nav">
+        <a href="#how">How it works</a>
+        <a href="#why">Why us</a>
+        <button id="theme" class="themebtn" aria-label="Switch theme" title="Switch light / dark">◐</button>
+      </nav>
+    </div>
+    <h1 class="headline">Hinglish stickers that <em>actually</em> land.</h1>
+    <p class="tagline">Fresh reaction, meme, Bollywood and daily-mood sticker packs for WhatsApp — made for how India chats. New ones every day.</p>
+    <div class="cta">
+      <a class="btn" href="#catalog">Browse packs</a>
+      <a class="btn ghost" href="#how">Add to WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<div class="controls" id="catalog">
+  <div class="wrap">
+    <div class="row">
+      <label class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="q" type="search" placeholder="Search captions, moods, tags…" autocomplete="off" aria-label="Search stickers">
+      </label>
+      <div class="tabs" role="tablist" aria-label="View">
+        <button role="tab" id="tab-packs" aria-selected="true">Packs</button>
+        <button role="tab" id="tab-stickers" aria-selected="false">Stickers</button>
+      </div>
+      <label class="adult" title="Show 18+ humour (no nudity)"><input type="checkbox" id="adult"><span class="toggle"></span>18+</label>
+    </div>
+    <div class="cats" id="cats" role="group" aria-label="Categories"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="view"><div class="spin" aria-label="Loading"></div></div>
+</main>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>Add a pack to WhatsApp in seconds</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>Pick a pack</h3><p>Browse here and find one that fits your mood or group chat.</p></div>
+      <div class="step"><span class="n">2</span><h3>Open in StickerDock</h3><p>Get the StickerDock app, tap the pack, and hit Add to WhatsApp.</p></div>
+      <div class="step"><span class="n">3</span><h3>Send anywhere</h3><p>The pack lands in WhatsApp — personal and Business both — ready to send.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="why" style="border-top:0">
+  <div class="wrap">
+    <h2>Why StickerDock</h2>
+    <div class="why">
+      <div class="card"><h3>Made for India</h3><p>Hinglish captions and Bollywood moments, not generic imports. Humour that reads the way you text.</p></div>
+      <div class="card"><h3>Fresh daily</h3><p>New reaction and meme packs land every day, picked for what people are actually sending.</p></div>
+      <div class="card"><h3>Two WhatsApps, one library</h3><p>Personal and Business, or a cloned WhatsApp — add your stickers to all of them from one place.</p></div>
+      <div class="card"><h3>Yours, private</h3><p>Keep a private collection on your phone. A vault for the stuff that stays with you.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span id="foot">StickerDock — fresh WhatsApp stickers for India.</span>
+    <span><a href="about.html">About</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="#how">How it works</a></span>
+  </div>
+</footer>
+
+<div id="modal" hidden></div>
+
+<script src="contact.js"></script>
+<script>
+  const SUPABASE_URL = "https://kyvowdxtwazxhsdjajpm.supabase.co";
+  const KEY = "sb_publishable_hibpCfAaAFRgMc24KVWiCg_hpm8Zw1b";
+  const H = { apikey: KEY }; // publishable key -> apikey header only (anon role); public is the default schema
+  const img = (p) => `${SUPABASE_URL}/storage/v1/object/public/stickers/${p}`;
+  const view = document.getElementById("view");
+  const foot = document.getElementById("foot");
+  const catsEl = document.getElementById("cats");
+  const esc = (s) => (s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+  const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } },
+                  set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
+  let tab = store.get("sd-tab") === "stickers" ? "stickers" : "packs";
+  let adult = store.get("sd-adult") === "1";
+  let cat = "", q = "";
+  let cache = { packs: null, stickers: null };
+  const skeletons = (n=8) => `<div class="grid${tab==="packs"?" packgrid":""}">` +
+    Array.from({length:n}).map(() => tab==="packs"
+      ? `<div class="skel"><div class="sk cov"></div><div class="sk ln"></div><div class="sk ln ln2"></div></div>`
+      : `<div class="skel"><div class="sk cov" style="aspect-ratio:1"></div><div class="sk ln"></div></div>`).join("") + `</div>`;
+
+  async function api(path) {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { headers: H });
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }
+  async function rpc(fn, body) {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: "POST", headers: { ...H, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }
+  const isAdult = (x) => (x.rating || "").toLowerCase() === "adult";
+  const isGif = (x) => x.animated || (x.kind || "").toLowerCase() === "animated";
+  const isNew = (x) => { const t = Date.parse(x.published_at || x.updated_at || ""); return t && (Date.now() - t) < 48 * 3600 * 1000; };
+  function chips(it) {
+    const out = [];
+    if (isNew(it)) out.push('<span class="chip new">NEW</span>');
+    if (isGif(it)) out.push('<span class="chip volt">GIF</span>');
+    if (isAdult(it)) out.push('<span class="chip adult">18+</span>');
+    if (it.category) out.push(`<span class="chip">${esc(it.category)}</span>`);
+    return out.join(" ");
+  }
+  const matchesQ = (s) => !q || [(s.caption||""), (s.tags||[]).join(" "), (s.emojis||[]).join(" "), s.category||"", s.title||"", s.description||""].join(" ").toLowerCase().includes(q);
+  const visible = (list) => list.filter(x => (adult || !isAdult(x)) && (!cat || (x.category||"").toLowerCase() === cat) && matchesQ(x));
+
+  function renderCats(list) {
+    const found = [...new Set(list.map(x => (x.category||"").toLowerCase()).filter(Boolean))].sort();
+    catsEl.innerHTML = [`<button data-c="" aria-pressed="${cat===""}">All</button>`]
+      .concat(found.map(c => `<button data-c="${esc(c)}" aria-pressed="${cat===c}">${esc(c)}</button>`)).join("");
+    catsEl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { cat = b.dataset.c; render(); }));
+  }
+  function emptyState(filtered) {
+    return `<div class="state"><h2>${filtered ? "Nothing matches that" : "The catalog is filling up"}</h2>
+      <p>${filtered ? "Try a different search, category, or turn on 18+." : "New packs are generated from the daily collection and show up here automatically — no need to reload."}</p>
+      ${filtered ? `<button class="btn" id="clear">Clear filters</button>` : `<button class="btn" id="again">Check again</button>`}</div>`;
+  }
+  function errorState() {
+    return `<div class="state"><h2>Couldn't reach the catalog</h2><p>The connection to StickerDock failed. Try again in a moment.</p><button class="btn" id="again">Retry</button></div>`;
+  }
+  function wire() {
+    const a = document.getElementById("again"); if (a) a.addEventListener("click", () => load(true));
+    const c = document.getElementById("clear"); if (c) c.addEventListener("click", () => { q=""; cat=""; document.getElementById("q").value=""; render(); });
+  }
+
+  function render() {
+    const src = cache[tab];
+    if (!src) { view.innerHTML = `<div class="spin"></div>`; return; }
+    const items = visible(src);
+    if (!items.length) { view.innerHTML = emptyState(!!(q || cat)); wire(); foot.textContent = "StickerDock — fresh WhatsApp stickers for India."; return; }
+    if (tab === "packs") {
+      view.innerHTML = `<div class="grid packgrid">` + items.map(p => `
+        <button class="tile pack" data-id="${esc(p.id)}">
+          <div class="cover">${p.cover_path ? `<img loading="lazy" src="${img(p.cover_path)}" alt="">` : ""}</div>
+          <div class="pmeta"><div class="row2">${chips(p)}<span class="chip">${p.sticker_count ?? 0} stickers</span></div>
+          <h3>${esc(p.title) || "Untitled pack"}</h3><p>${esc(p.description) || ""}</p></div>
+        </button>`).join("") + `</div>`;
+      view.querySelectorAll(".pack").forEach(el => el.addEventListener("click", () => openPack(el.dataset.id, src)));
+    } else {
+      view.innerHTML = `<div class="grid">` + items.map(s => `
+        <figure class="tile"><div class="thumb"><img loading="lazy" src="${img(s.file_path)}" alt="${esc(s.caption)||"sticker"}"></div>
+        <figcaption class="tmeta"><span class="cap">${esc(s.caption) || "&nbsp;"}</span><div class="row2">${chips(s)}</div></figcaption></figure>`).join("") + `</div>`;
+    }
+    foot.textContent = `${items.length} ${tab === "packs" ? "pack" : "sticker"}${items.length>1?"s":""} shown`;
+  }
+
+  const modal = document.getElementById("modal");
+  function closeSheet() { modal.hidden = true; modal.innerHTML = ""; document.body.classList.remove("sheet-open"); }
+  // One listener for the page: adding one per opened pack left old ones behind after a tap on Close.
+  document.addEventListener("keydown", e => { if (e.key === "Escape") modal.querySelector(".close")?.click(); });
+  function packLink(id) { return location.origin + location.pathname + "?pack=" + encodeURIComponent(id); }
+  // The Android app registers stickerdock://pack/<id> (see app/androidApp AndroidManifest). A phone without the
+  // app installed simply does nothing on that scheme, so the sheet always offers the download beside it.
+  const APP_LINK = (id) => "stickerdock://pack/" + encodeURIComponent(id);
+  const APK_URL = "https://github.com/dvajjala-ui/stickerlyv2/releases/download/latest/StickerDock-android.apk";
+  // An iPhone can't install the Android file, and there is no App Store page yet: say so instead of offering it.
+  // (An iPad calls itself a Mac; the touch points tell them apart.)
+  const IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  // Report link: email when site/contact.js has an address, otherwise the terms' takedown section (use the app).
+  const CONTACT = window.StickerDockContact || { email: "", mailto: () => "" };
+  const reportLink = (meta, id) => CONTACT.email
+    ? `<a class="report" href="${esc(CONTACT.mailto("Report pack: " + (meta.title || id), "Pack id: " + id + "\nReason: "))}">Report</a>`
+    : `<a class="report" href="terms.html#report" title="Use the Report button on this pack in the app">Report</a>`;
+
+  async function openPack(id, packs, push) {
+    const meta = (packs || cache.packs || []).find(p => p.id === id) || { id };
+    if (push !== false && new URLSearchParams(location.search).get("pack") !== id) {
+      try { history.pushState({ pack: id }, "", packLink(id)); } catch {}
+    }
+    modal.hidden = false;
+    document.body.classList.add("sheet-open");
+    modal.innerHTML = `<div class="sheet-bg"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(meta.title)}">
+      <div class="head"><div><h2>${esc(meta.title) || "Pack"}</h2></div>
+        <button class="btn ghost copy" style="padding:7px 14px">Copy link</button>
+        <button class="close" aria-label="Close">✕</button></div>
+      <p class="actions"><a class="btn open" href="${APP_LINK(id)}">Open in StickerDock</a>
+        ${IPHONE ? "" : `<a class="btn ghost get" href="${APK_URL}">Get the app</a>`}</p>
+      <p class="note">${meta.sticker_count ?? 0} stickers · "Open in StickerDock" adds this pack to WhatsApp. ${IPHONE ? "The iPhone app isn't on the App Store yet." : "No app yet? Get it first."}
+        · ${reportLink(meta, id)}</p>
+      <div id="sheetbody"><div class="spin"></div></div></div></div>`;
+    const bg = modal.querySelector(".sheet-bg");
+    const shut = () => { if (new URLSearchParams(location.search).get("pack")) { try { history.pushState({}, "", location.pathname); } catch {} } closeSheet(); };
+    bg.addEventListener("click", e => { if (e.target === bg) shut(); });
+    modal.querySelector(".close").addEventListener("click", shut);
+    const copyBtn = modal.querySelector(".copy");
+    copyBtn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(packLink(id)); copyBtn.textContent = "Copied!"; }
+      catch { copyBtn.textContent = packLink(id); }
+      setTimeout(() => { if (copyBtn.isConnected) copyBtn.textContent = "Copy link"; }, 1800);
+    });
+    try {
+      const stickers = await rpc("discover_pack_stickers", { p_pack: id });
+      const body = document.getElementById("sheetbody");
+      if (body) body.innerHTML = stickers.length ? `<div class="grid">` + stickers.map(s => `
+        <figure class="tile"><div class="thumb"><img loading="lazy" src="${img(s.file_path)}" alt="${esc(s.caption)}"></div>
+        ${s.caption ? `<figcaption class="tmeta"><span class="cap">${esc(s.caption)}</span></figcaption>` : ""}</figure>`).join("") + `</div>`
+        : `<p class="note">This pack has no published stickers yet.</p>`;
+    } catch { const body = document.getElementById("sheetbody"); if (body) body.innerHTML = `<p class="note">Couldn't load this pack's stickers.</p>`; }
+  }
+
+  function syncFromUrl() {
+    const id = new URLSearchParams(location.search).get("pack");
+    if (id) openPack(id, cache.packs, false); else closeSheet();
+  }
+  window.addEventListener("popstate", syncFromUrl);
+
+  async function load(force) {
+    view.innerHTML = skeletons();
+    try {
+      if (force || !cache.packs) cache.packs = await api("discover_packs?select=*&order=updated_at.desc&limit=200");
+      if (force || !cache.stickers) cache.stickers = await api("discover_stickers?select=*&order=published_at.desc&limit=400");
+      renderCats(tab === "packs" ? cache.packs : cache.stickers);
+      render();
+    } catch { view.innerHTML = errorState(); wire(); }
+  }
+  function setTab(t) {
+    tab = t; cat = ""; store.set("sd-tab", t);
+    document.getElementById("tab-packs").setAttribute("aria-selected", t === "packs");
+    document.getElementById("tab-stickers").setAttribute("aria-selected", t === "stickers");
+    renderCats(cache[t] || []); render();
+  }
+  document.getElementById("tab-packs").addEventListener("click", () => setTab("packs"));
+  document.getElementById("tab-stickers").addEventListener("click", () => setTab("stickers"));
+  const adultBox = document.getElementById("adult");
+  adultBox.checked = adult;
+  adultBox.addEventListener("change", e => { adult = e.target.checked; store.set("sd-adult", adult ? "1" : "0"); render(); });
+  document.getElementById("tab-packs").setAttribute("aria-selected", tab === "packs");
+  document.getElementById("tab-stickers").setAttribute("aria-selected", tab === "stickers");
+
+  // Theme toggle: cycle light <-> dark, remembered per device; default follows the system.
+  const themeBtn = document.getElementById("theme");
+  const curTheme = () => document.documentElement.getAttribute("data-theme")
+    || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  themeBtn.addEventListener("click", () => {
+    const next = curTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next); store.set("sd-theme", next);
+  });
+  let t; document.getElementById("q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => { q = e.target.value.trim().toLowerCase(); render(); }, 160); });
+  load(false).then(syncFromUrl);  // open a shared ?pack=<id> once the catalog has loaded
+</script>
+</body>
+</html>

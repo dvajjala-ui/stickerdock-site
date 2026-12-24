@@ -1,0 +1,44 @@
+/* Shared styling for StickerDock content pages (privacy, support, about). Sticker Press identity: cream, ink, vermilion. */
+:root {
+  --bg: #fbf4e7; --panel: #fffbf3; --ink: #2c2217; --muted: #7c6e58; --line: #e1d0b2;
+  --volt: #e04a28; --volt-ink: #fff7ef;
+  --display: "Fraunces", "Hanken Grotesk", Georgia, serif;
+  --body: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #201a12; --panel: #2f271d; --ink: #f3e9d7; --muted: #c6b7a0; --line: #42372a;
+  --volt: #ff8a66; --volt-ink: #511806; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #201a12; --panel: #2f271d; --ink: #f3e9d7; --muted: #c6b7a0; --line: #42372a;
+  --volt: #ff8a66; --volt-ink: #511806; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); line-height: 1.6;
+  -webkit-font-smoothing: antialiased; }
+.topbar { background: var(--ink); color: #f3efe2; padding-block: 14px; }
+.wrap { max-width: 760px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left,0px)); padding-right: max(16px, env(safe-area-inset-right,0px)); }
+.brand { display: inline-flex; align-items: baseline; gap: 8px; font-family: var(--display); font-weight: 800;
+  font-size: 1.25rem; letter-spacing: -.02em; color: #f3efe2; text-decoration: none; }
+.brand .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--volt); transform: translateY(-1px); }
+main.wrap { padding-block: 32px 64px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 5vw, 2.6rem); letter-spacing: -.02em;
+  line-height: 1.05; margin: 0 0 6px; text-wrap: balance; }
+.updated { color: var(--muted); font-size: .85rem; margin: 0 0 28px; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 1.25rem; letter-spacing: -.01em; margin: 30px 0 8px; }
+p, li { color: var(--ink); max-width: 68ch; }
+.lead { font-size: 1.08rem; color: var(--muted); }
+ul { padding-left: 1.1rem; } li { margin: 4px 0; }
+a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--volt); }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 14px 0; }
+.back { display: inline-block; margin-top: 28px; padding-block: 8px; font-weight: 600; }
+@media (max-width: 760px), (pointer: coarse) {
+  .topbar { padding-block: 8px; }
+  .topbar .brand { padding-block: 6px; }
+  footer a { display: inline-block; padding-block: 9px; }
+}
+@media (max-width: 560px) { main.wrap { padding-block: 24px 48px; } }
+footer { border-top: 1px solid var(--line); margin-top: 40px; }
+footer .wrap { padding-block: 22px; color: var(--muted); font-size: .82rem; display: flex; gap: 14px; flex-wrap: wrap;
+  justify-content: space-between; }
