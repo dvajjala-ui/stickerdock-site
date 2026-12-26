@@ -431,7 +431,7 @@
   // The Android app registers stickerdock://pack/<id> (see app/androidApp AndroidManifest). A phone without the
   // app installed simply does nothing on that scheme, so the sheet always offers the download beside it.
   const APP_LINK = (id) => "stickerdock://pack/" + encodeURIComponent(id);
-  const APK_URL = "https://github.com/dvajjala-ui/stickerlyv2/releases/download/latest/StickerDock-android.apk";
+  const APK_URL = "https://github.com/dvajjala-ui/stickerdock-app/releases/download/latest/StickerDock-android.apk";
   // An iPhone can't install the Android file, and there is no App Store page yet: say so instead of offering it.
   // (An iPad calls itself a Mac; the touch points tell them apart.)
   const IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
