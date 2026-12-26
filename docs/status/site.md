@@ -3,6 +3,7 @@
 The newest fact wins: correct a line instead of adding one below it.
 
 ## Works
+- 27 Dec: "Get the app" links to the newest file in `stickerdock-app` (`site/smoke.py`). This repository is public: Vercel's free plan blocks a private repository's commit unless the Vercel account's owner wrote it.
 - 26 Dec, the Vercel production build from `stickerdock-site` loaded the live catalogue. The existing GitHub Pages links still return HTTP 200.
 - 25 Dec, `site/smoke.py`: search through the server, best match first; the age question before anything 18+, also for a shared link; a Report button on
   every sticker and pack; source credit; contrast; five screen sizes; an iPhone gets no Android file.
