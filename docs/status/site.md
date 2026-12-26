@@ -21,4 +21,4 @@ The newest fact wins: correct a line instead of adding one below it.
 - A page to ask for an account and its data to be deleted. Google Play wants one once the app has accounts.
 - Nobody has yet tapped "Open in the app" on a phone and seen the app open.
 - Not built: a page per pack that search engines can find, a sitemap, a sign-up for testers.
-- **When this repository takes over:** links people already shared point to the old address, so the old page stays and sends them on.
+- Keep the old GitHub Pages address available for shared links. Test a shared pack and its app handoff on a phone.
