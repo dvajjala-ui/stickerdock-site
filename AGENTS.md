@@ -22,9 +22,8 @@ light or dark) stays in the visitor's own browser.
 `python site/smoke.py` (needs `playwright` with Chromium). It uses contract rows, not the live system, and fails on console errors,
 on a page that is too wide and on any call the contract does not name.
 
-## Your border
-Everything outside this repository is reached only through `contracts/`. If a task needs a change out there, write down what the contract
-should say and stop: don't rebuild it here, and don't guess how it works inside. What lies behind the contract, in short, is in the skill
+## Working in this repository
+Use this service's guide, tests and local copies of `contracts/`. Keep changes in this repository. If the task needs another service to change, record the contract and the change its owner needs to make. Use the [all-services workspace](https://github.com/dvajjala-ui/stickerdock-main) for work that spans repositories. What lies behind the contract, in short, is in the skill
 `backend`. Load it only when a task needs it.
 
 ## Rules every service keeps
