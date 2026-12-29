@@ -22,6 +22,8 @@ database function. Until it is in `contracts/catalogue.json`, change nothing.
 **Done when:** a report from the live page shows a number, and the same number stands in the admin.
 
 ## 38. Voice stickers
+**Built on 30 Dec, branch `sounds`, not public.** Left: the owner's yes, then hear it on a phone.
+
 **In short:** the owner wants voice stickers to be easy to see. The catalogue has `sound_path` since 27 Dec.
 
 **Do:** a small speaker mark on stickers with sound and on packs with `sound_count` above 0. A tap plays the sound, never by itself.

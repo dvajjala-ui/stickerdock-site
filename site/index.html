@@ -99,6 +99,12 @@
   .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; margin: 0; }
   .thumb { aspect-ratio: 1; display: grid; place-items: center; padding: 10px; background: repeating-conic-gradient(var(--line) 0% 25%, transparent 0% 50%) 50% / 18px 18px; }
   .thumb img { max-height: 100%; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,.18)); }
+  .thumb { position: relative; }
+  .hear { position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: #17170f; color: #fff; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+  .hear:focus-visible { outline: 3px solid var(--volt); outline-offset: 2px; }
+  .hear svg { width: 20px; height: 20px; }
+  .hear .off, .hear[aria-pressed="true"] .on { display: none; }
+  .hear[aria-pressed="true"] .off { display: block; }
   .tmeta { padding: 9px 11px 11px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
   .cap { font-weight: 600; font-size: .9rem; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .cap.said { color: var(--muted); font-weight: 500; } /* no words on the picture: what it says instead */
@@ -340,6 +346,7 @@
     const out = [];
     if (isNew(it)) out.push('<span class="chip new">NEW</span>');
     if (isGif(it)) out.push('<span class="chip volt">GIF</span>');
+    if (it.sound_path || it.sound_count > 0) out.push('<span class="chip">With sound</span>');
     if (isAdult(it)) out.push('<span class="chip adult">18+</span>');
     if (it.category) out.push(`<span class="chip">${esc(it.category.replace(/_/g, " "))}</span>`);
     return out.join(" ");
@@ -379,9 +386,34 @@
   }
   const reportButton = (type, id, name) =>
     `<button class="report" type="button" data-type="${type}" data-id="${esc(id)}" aria-label="${esc("Report " + (name || type))}">Report</button>`;
+  // A sound only ever plays when somebody taps it (never by itself), and one at a time.
+  const hear = (s) => s.sound_path ? `<button class="hear" type="button" aria-pressed="false" data-sound="${esc(s.sound_path)}" aria-label="${esc("Play the sound of " + (s.caption || s.reaction || "this sticker"))}">
+          <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+          <svg class="off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>` : "";
   const tile = (s) => `
-        <figure class="tile"><div class="thumb"><img loading="lazy" src="${img(s.file_path)}" alt="${alt(s)}"></div>
+        <figure class="tile"><div class="thumb"><img loading="lazy" src="${img(s.file_path)}" alt="${alt(s)}">${hear(s)}</div>
         <figcaption class="tmeta">${label(s)}<div class="row2">${chips(s)}</div><div class="tfoot">${credit(s)}${reportButton("sticker", s.id, s.caption || s.reaction)}</div></figcaption></figure>`;
+
+  let playing = null; // { button, audio }
+  function hush() {
+    if (!playing) return;
+    playing.audio.pause(); playing.button.setAttribute("aria-pressed", "false"); playing = null;
+  }
+  document.addEventListener("click", e => {
+    const button = e.target.closest?.("button.hear");
+    if (!button) return;
+    const again = playing?.button === button;
+    hush();
+    if (again) return;
+    const audio = new Audio(`${SUPABASE_URL}/storage/v1/object/public/sounds/${button.dataset.sound}`);
+    const mine = playing = { button, audio };
+    const over = () => { if (playing === mine) hush(); };
+    button.setAttribute("aria-pressed", "true");
+    audio.addEventListener("ended", over);
+    const failed = () => { if (playing !== mine) return; hush(); button.title = "This browser can't play the sound"; button.setAttribute("aria-label", button.title); };
+    audio.addEventListener("error", failed);
+    audio.play().catch(failed);
+  });
 
   function renderCats(list) {
     const found = [...new Set(list.filter(x => adult || !isAdult(x)).map(x => (x.category||"").toLowerCase()).filter(Boolean))].sort();
@@ -403,6 +435,7 @@
   }
 
   function render() {
+    hush(); // its button is about to be drawn again
     const src = cache[tab];
     if (!src) { view.innerHTML = `<div class="spin"></div>`; return; }
     if (q && found.key !== searchKey()) return void search();
@@ -424,7 +457,7 @@
   }
 
   const modal = document.getElementById("modal");
-  function closeSheet() { modal.hidden = true; modal.innerHTML = ""; document.body.classList.remove("sheet-open"); }
+  function closeSheet() { hush(); modal.hidden = true; modal.innerHTML = ""; document.body.classList.remove("sheet-open"); }
   // One listener for the page: adding one per opened pack left old ones behind after a tap on Close.
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) modal.querySelector(".close")?.click(); });
   function packLink(id) { return location.origin + location.pathname + "?pack=" + encodeURIComponent(id); }
@@ -521,7 +554,7 @@
   // Each list is read when its tab is first opened, all of it: the platform answers at most 1000 rows at a time.
   const LISTS = {
     packs: "discover_packs?select=*&order=updated_at.desc,id",
-    stickers: "discover_stickers?select=id,kind,rating,category,caption,tags,emojis,file_path,credit,published_at,film,dialogue,song,occasion,reaction,situation&order=published_at.desc,id",
+    stickers: "discover_stickers?select=id,kind,rating,category,caption,tags,emojis,file_path,credit,published_at,sound_path,film,dialogue,song,occasion,reaction,situation&order=published_at.desc,id",
   };
   async function list(kind) {
     if (cache[kind]) return cache[kind];

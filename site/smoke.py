@@ -42,13 +42,13 @@ def rows(view, given):
 
 PACKS = rows("discover_packs", [
     {"id": "p1", "title": "Monday Mood", "description": "office memes", "kind": "static", "rating": "general",
-     "category": "office", "sticker_count": 5, "cover_path": "x.webp", "updated_at": FRESH},
+     "category": "office", "sticker_count": 5, "sound_count": 1, "cover_path": "x.webp", "updated_at": FRESH},
     {"id": "p2", "title": "Adult Laughs", "description": "savage", "kind": "static", "rating": "adult",
      "category": "dark", "sticker_count": 4, "cover_path": "y.webp", "updated_at": OLD},
 ])
 STICKERS = rows("discover_stickers", [
     {"id": "s1", "caption": "kya baat hai", "kind": "static", "rating": "general", "category": "old_movies",
-     "tags": ["wow"], "emojis": [], "file_path": "a.webp", "published_at": FRESH},
+     "tags": ["wow"], "emojis": [], "file_path": "a.webp", "published_at": FRESH, "sound_path": "s/a.ogg", "sound_ms": 900, "sound_format": "opus"},
     {"id": "s2", "kind": "static", "rating": "general", "category": "reactions", "tags": [], "emojis": [],
      "file_path": "b.webp", "published_at": OLD, "reaction": "facepalm", "situation": "when the plan fails",
      "credit": {"site": "pinterest", "url": "https://example.org/pin/1"}},
@@ -109,6 +109,11 @@ def main():
         page = browser.new_page()
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
         page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
+        # A stand-in for the player: headless Chromium has no loudspeaker, and the test wants to know what would play.
+        page.add_init_script("""window.heard = []; window.hushed = 0; window.Audio = class extends EventTarget {
+          constructor(src) { super(); this.src = src; }
+          play() { if (window.broken) return Promise.reject(new Error("no")); heard.push(this.src); return Promise.resolve(); }
+          pause() { hushed++; } };""")
 
         def route(r):
             u = r.request.url
@@ -208,6 +213,19 @@ def main():
             page.fill("#q", "plan fails"); page.wait_for_timeout(300)
             if len(page.query_selector_all("figure.tile")) != 1: failures.append("search does not read what a sticker says without words")
             page.fill("#q", ""); page.wait_for_timeout(250)
+            # 6a2) Sound: marked, silent until tapped, one at a time, a second tap stops it, a broken file says so
+            heard = page.evaluate("window.heard")
+            if heard: failures.append(f"a sound played without a tap: {heard}")
+            if len(page.query_selector_all("button.hear")) != 1 or "with sound" not in page.query_selector("figure.tile").inner_text().lower():
+                failures.append("the sticker with a sound is not marked, or another one is")
+            page.click("button.hear"); page.wait_for_timeout(100)
+            heard, on = page.evaluate("window.heard"), page.get_attribute("button.hear", "aria-pressed")
+            if len(heard) != 1 or not heard[0].endswith("/storage/v1/object/public/sounds/s/a.ogg") or on != "true": failures.append(f"a tap plays {heard}, pressed {on}")
+            page.click("button.hear")
+            if page.get_attribute("button.hear", "aria-pressed") != "false" or page.evaluate("window.hushed") != 1: failures.append("a second tap does not stop the sound")
+            page.evaluate("window.broken = true"); page.click("button.hear"); page.wait_for_timeout(100)
+            if "can't play" not in page.get_attribute("button.hear", "aria-label") or page.get_attribute("button.hear", "aria-pressed") != "false":
+                failures.append("a sound that cannot play does not say so")
         # 6b) Theme toggle sets data-theme and persists across reload
         page.click("#theme"); page.wait_for_timeout(150)
         theme = page.evaluate("document.documentElement.getAttribute('data-theme')")

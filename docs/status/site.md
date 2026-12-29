@@ -10,6 +10,8 @@ The newest fact wins: correct a line instead of adding one below it.
 - 25 Dec, on the live page: every link and all 444 sticker files answered.
 
 ## Open
+- **Sound marks: built on branch `sounds`, not public** (task 38, 30 Dec). "With sound" on stickers and packs, a button that plays it, never by itself. Checked by
+  `site/smoke.py` with a stand-in player. Hearing one on a phone is still to do. It needs nothing else and can be merged on the owner's yes.
 - **No address for takedown requests** (owner). `TAKEDOWN_EMAIL` in `site/contact.js` is empty, so every page only points to the Report button.
 - **Read `site/privacy.html` and `site/terms.html`** (owner): they were rewritten on 24 Dec for accounts, sync and backup. They and `support.html`
   still say to report "in the app"; the website has its own Report button now. May the text say so?
