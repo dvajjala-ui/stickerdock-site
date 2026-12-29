@@ -128,10 +128,10 @@ def main():
             elif "fonts.gstatic.com" in u: r.fulfill(status=200, content_type="font/woff2", body="")
             elif "/rest/v1/rpc/search_" in u: r.fulfill(status=200, content_type="application/json", body=json.dumps(found(r.request)))
             elif "/storage/v1/object/public/" in u: r.fulfill(status=200, content_type="image/png", body=PIXEL)
-            elif "/rest/v1/rpc/report_content" in u:
+            elif "/rest/v1/rpc/submit_report" in u:
                 reports.append(json.loads(r.request.post_data))
                 if len(reports) == 1: r.abort()  # the first try meets a dead connection
-                else: r.fulfill(status=204)
+                else: r.fulfill(status=200, content_type="application/json", body=json.dumps([{"ticket": "SD-7K3QX", "due_at": iso(-24)}]))
             elif "supabase.co" in u: r.fulfill(status=200, content_type="application/json", body="[]")
             else: r.continue_()
         page.route("**/*", route)
@@ -181,19 +181,23 @@ def main():
         if "pack" not in page.inner_text("#ask-title"): failures.append("the report question does not name the pack")
         page.click("#ask .send"); page.wait_for_timeout(150)
         if reports: failures.append("a report without a reason was sent")
-        page.check("#ask input[value=copyright]"); page.fill("#ask-more", " my photo ")
+        page.check("#ask input[value=copyright]"); page.fill("#ask-more", " my photo "); page.fill("#ask-mail", "not an address")
+        page.click("#ask .send"); page.wait_for_timeout(150)
+        if reports: failures.append("a report with a wrong email address was sent")
+        page.fill("#ask-mail", " me@example.test ")
         page.click("#ask .send"); page.wait_for_timeout(200)
         if "Couldn't send" not in page.inner_text("#ask .said"): failures.append("a report that failed does not say so")
         page.click("#ask .send"); page.wait_for_timeout(200)
         if "Thanks" not in page.inner_text("#ask .said"): failures.append("a report that was sent does not say so")
+        if page.inner_text("#ask .ticket strong") != "SD-7K3QX" or "by mail" not in page.inner_text("#ask .said"): failures.append("the report number or the promise is not shown")
         page.keyboard.press("Escape"); page.wait_for_timeout(100)
         if page.query_selector("#ask[open]") or page.query_selector(".sheet") is None:
             failures.append("Escape did not close only the report question")
         # 5b) ... and one sticker inside the pack
         page.click(".sheet figure.tile .report"); page.check("#ask input[value=person]"); page.click("#ask .send"); page.wait_for_timeout(200)
-        if [tuple(x.values()) for x in reports[1:]] != [("pack", "p1", "copyright", "my photo"), ("sticker", "s1", "person", "")]:
+        if [tuple(x.values()) for x in reports[1:]] != [("pack", "p1", "copyright", "my photo", "me@example.test"), ("sticker", "s1", "person", "", None)]:
             failures.append(f"reports sent: {reports}")
-        if any(set(x) != set(CONTRACT["functions"]["report_content"]["args"]) for x in reports):
+        if any(set(x) != set(CONTRACT["functions"]["submit_report"]["args"]) for x in reports):
             failures.append("a report does not have the contract's fields")
         page.click("#ask .shut")
         page.click(".sheet .close"); page.wait_for_timeout(200)  # close before interacting with the page again

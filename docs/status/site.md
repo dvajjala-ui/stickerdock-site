@@ -10,6 +10,8 @@ The newest fact wins: correct a line instead of adding one below it.
 - 25 Dec, on the live page: every link and all 444 sticker files answered.
 
 ## Open
+- **Report numbers: built on branch `reports-24h` (on top of `sounds`), not public** (task 48, 30 Dec). **Merge only after the database's `20261230000001` is live.** The owner
+  reads the two new points in `site/privacy.html` first. "By mail" is only true once report mails are switched on in the database.
 - **Sound marks: built on branch `sounds`, not public** (task 38, 30 Dec). "With sound" on stickers and packs, a button that plays it, never by itself. Checked by
   `site/smoke.py` with a stand-in player. Hearing one on a phone is still to do. It needs nothing else and can be merged on the owner's yes.
 - **No address for takedown requests** (owner). `TAKEDOWN_EMAIL` in `site/contact.js` is empty, so every page only points to the Report button.

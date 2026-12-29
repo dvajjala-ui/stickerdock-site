@@ -14,6 +14,8 @@ reading and the words differ, the words win: ask. When a task is finished, delet
 >
 > b)sending mails
 
+**Built on 30 Dec, branch `reports-24h`, waits for the database.**
+
 **In short:** whoever reports something sees a number and "you will get an answer within 24 hours".
 
 **Do:** after "Send report", show the number with a copy button. One field for an email, not required, with one line on what it is used for. Add this email to `privacy.html`: why we ask, who sees it, when it is deleted. The number comes from the new

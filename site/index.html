@@ -122,7 +122,12 @@
   .ask input { accent-color: var(--volt); width: 18px; height: 18px; flex: none; margin: 0; }
   .ask .more { display: block; margin-top: 8px; color: var(--muted); font-size: .85rem; }
   .ask textarea { display: block; box-sizing: border-box; width: 100%; min-height: 64px; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--muted); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; resize: vertical; }
-  .ask .done > :is(.reasons, .more, textarea) { display: none; }
+  .ask #ask-mail { display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--muted); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; }
+  .ask .done > :is(.reasons, .more, textarea, #ask-mail) { display: none; }
+  .ask .ticket { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0 0; }
+  .ask .ticket[hidden] { display: none; }
+  .ask .ticket strong { font-size: 1.2rem; letter-spacing: .04em; }
+  .ask .ticket .btn { padding: 7px 14px; }
   .ask .said { margin: 10px 0 0; }
   .ask .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
   .ask .btn.ghost { color: var(--ink); border-color: var(--muted); }
@@ -303,7 +308,10 @@
     <div class="reasons" role="radiogroup" aria-labelledby="ask-title"></div>
     <label class="more" for="ask-more">Anything we should know? (optional)</label>
     <textarea id="ask-more" maxlength="500"></textarea>
+    <label class="more" for="ask-mail">Your email, if you want the answer by mail (optional). We use it for this report only.</label>
+    <input id="ask-mail" type="email" maxlength="254" autocomplete="email" inputmode="email">
     <p class="said" role="status" hidden></p>
+    <p class="ticket" hidden><span>Your report number</span> <strong></strong> <button class="btn ghost" type="button">Copy</button></p>
     <p class="actions"><button class="btn send" type="submit">Send report</button><button class="btn ghost shut" type="button">Cancel</button></p>
   </form>
 </dialog>
@@ -469,7 +477,7 @@
   // (An iPad calls itself a Mac; the touch points tell them apart.)
   const IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-  // Reports go where the app's go (contracts/catalogue.json report_content), with the same reasons and words. Nobody needs the
+  // Reports go where the app's go (contracts/catalogue.json submit_report), with the same reasons and words. Nobody needs the
   // app, or an account, to say that a sticker shows them.
   const REASONS = { copyright: "It's my content / copyright", person: "It shows me or someone without consent",
     hate: "Hateful or abusive", sexual: "Sexual or explicit", minor: "Involves a child", other: "Something else" };
@@ -477,14 +485,19 @@
   const askSend = ask.querySelector(".send"), askShut = ask.querySelector(".shut"), askMore = document.getElementById("ask-more");
   ask.querySelector(".reasons").innerHTML = Object.entries(REASONS).map(([key, words]) =>
     `<label><input type="radio" name="reason" value="${key}" required>${esc(words)}</label>`).join("");
+  const askMail = document.getElementById("ask-mail"), askTicket = ask.querySelector(".ticket"), askCopy = askTicket.querySelector("button");
   let askedAbout = null;
+  askCopy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(askTicket.querySelector("strong").textContent); askCopy.textContent = "Copied!"; }
+    catch { askCopy.textContent = "Couldn't copy"; }
+  });
   function askSay(words) { askSaid.textContent = words; askSaid.hidden = !words; }
   document.addEventListener("click", e => {
     const button = e.target.closest?.("button.report");
     if (!button) return;
     askedAbout = { target_type: button.dataset.type, target_id: button.dataset.id };
     document.getElementById("ask-title").textContent = "Report this " + button.dataset.type;
-    askForm.reset(); askForm.classList.remove("done"); askSay("");
+    askForm.reset(); askForm.classList.remove("done"); askSay(""); askTicket.hidden = true; askCopy.textContent = "Copy";
     askSend.disabled = false; askSend.hidden = false; askShut.textContent = "Cancel";
     ask.showModal();
   });
@@ -493,14 +506,14 @@
     e.preventDefault();
     const about = askedAbout;
     askSend.disabled = true; askSay("Sending…");
-    let sent = false;
+    let sent = false, answer;
     try {
-      const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/report_content`, { method: "POST", headers: { ...H, "Content-Type": "application/json" },
-        body: JSON.stringify({ ...about, reason: new FormData(askForm).get("reason"), details: askMore.value.trim() }) });
-      sent = r.ok;
+      [answer] = await rpc("submit_report", { ...about, reason: new FormData(askForm).get("reason"), details: askMore.value.trim(), contact_email: askMail.value.trim() || null });
+      sent = true;
     } catch {}
     if (about !== askedAbout) return; // closed, and opened for another sticker meanwhile
-    askSay(sent ? "Thanks. We'll review it quickly." : "Couldn't send the report. Check your connection and try again.");
+    askSay(sent ? "Thanks, your report is in. You get an answer within 24 hours" + (askMail.value.trim() ? " by mail." : ".") : "Couldn't send the report. Check your connection and try again.");
+    if (sent && answer) { askTicket.querySelector("strong").textContent = answer.ticket; askTicket.hidden = false; }
     askForm.classList.toggle("done", sent); askSend.hidden = sent; askSend.disabled = false;
     if (sent) { askShut.textContent = "Close"; askShut.focus(); }
   });
