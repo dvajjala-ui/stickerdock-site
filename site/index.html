@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>StickerDock — Hinglish WhatsApp sticker packs</title>
-<meta name="description" content="Fresh Hinglish & Bollywood reaction sticker packs for WhatsApp — reactions, memes, movies, songs and daily moods. Free, updated daily.">
+<title>StickerDock: Hinglish WhatsApp sticker packs</title>
+<meta name="description" content="Fresh Hinglish & Bollywood reaction sticker packs for WhatsApp: reactions, memes, movies, songs and daily moods. Free, with new packs often.">
 <meta name="theme-color" content="#241b11">
-<meta property="og:title" content="StickerDock — Hinglish WhatsApp stickers">
-<meta property="og:description" content="Fresh Hinglish & Bollywood reaction sticker packs for WhatsApp. Free, updated daily.">
+<meta property="og:title" content="StickerDock: Hinglish WhatsApp stickers">
+<meta property="og:description" content="Hinglish & Bollywood reaction sticker packs for WhatsApp. Free, with new packs often.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="StickerDock — Hinglish WhatsApp stickers">
-<meta name="twitter:description" content="Fresh Hinglish & Bollywood reaction sticker packs for WhatsApp. Free, updated daily.">
+<meta name="twitter:title" content="StickerDock: Hinglish WhatsApp stickers">
+<meta name="twitter:description" content="Hinglish & Bollywood reaction sticker packs for WhatsApp. Free, with new packs often.">
 <meta name="twitter:image" content="og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23241b11'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2.5' fill='%23e04a28'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -235,7 +235,7 @@
       </nav>
     </div>
     <h1 class="headline">Hinglish stickers that <em>actually</em> land.</h1>
-    <p class="tagline">Fresh reaction, meme, Bollywood and daily-mood sticker packs for WhatsApp — made for how India chats. New ones every day.</p>
+    <p class="tagline">Fresh reaction, meme, Bollywood and daily-mood sticker packs for WhatsApp, made for how India chats.</p>
     <div class="cta">
       <a class="btn" href="#catalog">Browse packs</a>
       <a class="btn ghost" href="#how">Add to WhatsApp</a>
@@ -270,7 +270,7 @@
     <div class="steps">
       <div class="step"><span class="n">1</span><h3>Pick a pack</h3><p>Browse here and find one that fits your mood or group chat.</p></div>
       <div class="step"><span class="n">2</span><h3>Open in StickerDock</h3><p>Get the StickerDock app, tap the pack, and hit Add to WhatsApp.</p></div>
-      <div class="step"><span class="n">3</span><h3>Send anywhere</h3><p>The pack lands in WhatsApp — personal and Business both — ready to send.</p></div>
+      <div class="step"><span class="n">3</span><h3>Send anywhere</h3><p>The pack lands in WhatsApp or WhatsApp Business, ready to send.</p></div>
     </div>
   </div>
 </section>
@@ -280,8 +280,8 @@
     <h2>Why StickerDock</h2>
     <div class="why">
       <div class="card"><h3>Made for India</h3><p>Hinglish captions and Bollywood moments, not generic imports. Humour that reads the way you text.</p></div>
-      <div class="card"><h3>Fresh daily</h3><p>New reaction and meme packs land every day, picked for what people are actually sending.</p></div>
-      <div class="card"><h3>Two WhatsApps, one library</h3><p>Personal and Business, or a cloned WhatsApp — add your stickers to all of them from one place.</p></div>
+      <div class="card"><h3>New packs often</h3><p>Reactions, memes, films and moods. A pack comes out once it has enough good stickers.</p></div>
+      <div class="card"><h3>Two WhatsApps, one library</h3><p>Personal and Business: add your stickers to both from one place.</p></div>
       <div class="card"><h3>Yours, private</h3><p>Keep a private collection on your phone. A vault for the stuff that stays with you.</p></div>
     </div>
   </div>
@@ -289,7 +289,7 @@
 
 <footer>
   <div class="wrap">
-    <span id="foot">StickerDock — fresh WhatsApp stickers for India.</span>
+    <span id="foot">StickerDock: WhatsApp stickers for India.</span>
     <span><a href="about.html">About</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="#how">How it works</a></span>
   </div>
 </footer>
@@ -431,7 +431,7 @@
   }
   function emptyState(filtered) {
     return `<div class="state"><h2>${filtered ? "Nothing matches that" : "The catalog is filling up"}</h2>
-      <p>${filtered ? "Try a different search, category, or turn on 18+." : "New packs are generated from the daily collection and show up here automatically — no need to reload."}</p>
+      <p>${filtered ? "Try a different search, category, or turn on 18+." : "New packs show up here by themselves."}</p>
       ${filtered ? `<button class="btn" id="clear">Clear filters</button>` : `<button class="btn" id="again">Check again</button>`}</div>`;
   }
   function errorState() {
@@ -449,7 +449,7 @@
     if (q && found.key !== searchKey()) return void search();
     drawn = tab + adult;
     const items = visible(src);
-    if (!items.length) { view.innerHTML = emptyState(!!(q || cat)); wire(); foot.textContent = "StickerDock — fresh WhatsApp stickers for India."; return; }
+    if (!items.length) { view.innerHTML = emptyState(!!(q || cat)); wire(); foot.textContent = "StickerDock: WhatsApp stickers for India."; return; }
     if (tab === "packs") {
       view.innerHTML = `<div class="grid packgrid">` + items.map(p => `
         <button class="tile pack" data-id="${esc(p.id)}">
