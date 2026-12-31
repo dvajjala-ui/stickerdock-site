@@ -1,6 +1,6 @@
 """Headless smoke test for the StickerDock storefront: real browser, no JS errors, UI reacts.
 Serves site/ locally and stubs the Supabase REST calls so the test is offline and deterministic."""
-import base64, http.server, re, socketserver, threading, sys, json
+import base64, http.server, re, threading, sys, json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -23,8 +23,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 
 def serve():
-    socketserver.TCPServer.allow_reuse_address = True
-    httpd = socketserver.TCPServer(("127.0.0.1", 0), Handler)
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     port = httpd.server_address[1]
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd, port
