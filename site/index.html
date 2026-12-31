@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>StickerDock — Hinglish WhatsApp sticker packs</title>
-<meta name="description" content="Fresh Hinglish & Bollywood reaction sticker packs for WhatsApp — reactions, memes, movies, songs and daily moods. Free, updated daily.">
+<title>StickerDock: Hinglish WhatsApp sticker packs</title>
+<meta name="description" content="Fresh Hinglish & Bollywood reaction sticker packs for WhatsApp: reactions, memes, movies, songs and daily moods. Free, with new packs often.">
 <meta name="theme-color" content="#241b11">
-<meta property="og:title" content="StickerDock — Hinglish WhatsApp stickers">
-<meta property="og:description" content="Fresh Hinglish & Bollywood reaction sticker packs for WhatsApp. Free, updated daily.">
+<meta property="og:title" content="StickerDock: Hinglish WhatsApp stickers">
+<meta property="og:description" content="Hinglish & Bollywood reaction sticker packs for WhatsApp. Free, with new packs often.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="StickerDock — Hinglish WhatsApp stickers">
-<meta name="twitter:description" content="Fresh Hinglish & Bollywood reaction sticker packs for WhatsApp. Free, updated daily.">
+<meta name="twitter:title" content="StickerDock: Hinglish WhatsApp stickers">
+<meta name="twitter:description" content="Hinglish & Bollywood reaction sticker packs for WhatsApp. Free, with new packs often.">
 <meta name="twitter:image" content="og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23241b11'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2.5' fill='%23e04a28'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -122,7 +122,12 @@
   .ask input { accent-color: var(--volt); width: 18px; height: 18px; flex: none; margin: 0; }
   .ask .more { display: block; margin-top: 8px; color: var(--muted); font-size: .85rem; }
   .ask textarea { display: block; box-sizing: border-box; width: 100%; min-height: 64px; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--muted); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; resize: vertical; }
-  .ask .done > :is(.reasons, .more, textarea) { display: none; }
+  .ask #ask-mail { display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--muted); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; }
+  .ask .done > :is(.reasons, .more, textarea, #ask-mail) { display: none; }
+  .ask .ticket { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0 0; }
+  .ask .ticket[hidden] { display: none; }
+  .ask .ticket strong { font-size: 1.2rem; letter-spacing: .04em; }
+  .ask .ticket .btn { padding: 7px 14px; }
   .ask .said { margin: 10px 0 0; }
   .ask .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
   .ask .btn.ghost { color: var(--ink); border-color: var(--muted); }
@@ -230,7 +235,7 @@
       </nav>
     </div>
     <h1 class="headline">Hinglish stickers that <em>actually</em> land.</h1>
-    <p class="tagline">Fresh reaction, meme, Bollywood and daily-mood sticker packs for WhatsApp — made for how India chats. New ones every day.</p>
+    <p class="tagline">Fresh reaction, meme, Bollywood and daily-mood sticker packs for WhatsApp, made for how India chats.</p>
     <div class="cta">
       <a class="btn" href="#catalog">Browse packs</a>
       <a class="btn ghost" href="#how">Add to WhatsApp</a>
@@ -265,7 +270,7 @@
     <div class="steps">
       <div class="step"><span class="n">1</span><h3>Pick a pack</h3><p>Browse here and find one that fits your mood or group chat.</p></div>
       <div class="step"><span class="n">2</span><h3>Open in StickerDock</h3><p>Get the StickerDock app, tap the pack, and hit Add to WhatsApp.</p></div>
-      <div class="step"><span class="n">3</span><h3>Send anywhere</h3><p>The pack lands in WhatsApp — personal and Business both — ready to send.</p></div>
+      <div class="step"><span class="n">3</span><h3>Send anywhere</h3><p>The pack lands in WhatsApp or WhatsApp Business, ready to send.</p></div>
     </div>
   </div>
 </section>
@@ -275,8 +280,8 @@
     <h2>Why StickerDock</h2>
     <div class="why">
       <div class="card"><h3>Made for India</h3><p>Hinglish captions and Bollywood moments, not generic imports. Humour that reads the way you text.</p></div>
-      <div class="card"><h3>Fresh daily</h3><p>New reaction and meme packs land every day, picked for what people are actually sending.</p></div>
-      <div class="card"><h3>Two WhatsApps, one library</h3><p>Personal and Business, or a cloned WhatsApp — add your stickers to all of them from one place.</p></div>
+      <div class="card"><h3>New packs often</h3><p>Reactions, memes, films and moods. A pack comes out once it has enough good stickers.</p></div>
+      <div class="card"><h3>Two WhatsApps, one library</h3><p>Personal and Business: add your stickers to both from one place.</p></div>
       <div class="card"><h3>Yours, private</h3><p>Keep a private collection on your phone. A vault for the stuff that stays with you.</p></div>
     </div>
   </div>
@@ -284,7 +289,7 @@
 
 <footer>
   <div class="wrap">
-    <span id="foot">StickerDock — fresh WhatsApp stickers for India.</span>
+    <span id="foot">StickerDock: WhatsApp stickers for India.</span>
     <span><a href="about.html">About</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="#how">How it works</a></span>
   </div>
 </footer>
@@ -303,7 +308,10 @@
     <div class="reasons" role="radiogroup" aria-labelledby="ask-title"></div>
     <label class="more" for="ask-more">Anything we should know? (optional)</label>
     <textarea id="ask-more" maxlength="500"></textarea>
+    <label class="more" for="ask-mail">Your email, if you want the answer by mail (optional). We use it for this report only.</label>
+    <input id="ask-mail" type="email" maxlength="254" autocomplete="email" inputmode="email">
     <p class="said" role="status" hidden></p>
+    <p class="ticket" hidden><span>Your report number</span> <strong></strong> <button class="btn ghost" type="button">Copy</button></p>
     <p class="actions"><button class="btn send" type="submit">Send report</button><button class="btn ghost shut" type="button">Cancel</button></p>
   </form>
 </dialog>
@@ -423,7 +431,7 @@
   }
   function emptyState(filtered) {
     return `<div class="state"><h2>${filtered ? "Nothing matches that" : "The catalog is filling up"}</h2>
-      <p>${filtered ? "Try a different search, category, or turn on 18+." : "New packs are generated from the daily collection and show up here automatically — no need to reload."}</p>
+      <p>${filtered ? "Try a different search, category, or turn on 18+." : "New packs show up here by themselves."}</p>
       ${filtered ? `<button class="btn" id="clear">Clear filters</button>` : `<button class="btn" id="again">Check again</button>`}</div>`;
   }
   function errorState() {
@@ -441,7 +449,7 @@
     if (q && found.key !== searchKey()) return void search();
     drawn = tab + adult;
     const items = visible(src);
-    if (!items.length) { view.innerHTML = emptyState(!!(q || cat)); wire(); foot.textContent = "StickerDock — fresh WhatsApp stickers for India."; return; }
+    if (!items.length) { view.innerHTML = emptyState(!!(q || cat)); wire(); foot.textContent = "StickerDock: WhatsApp stickers for India."; return; }
     if (tab === "packs") {
       view.innerHTML = `<div class="grid packgrid">` + items.map(p => `
         <button class="tile pack" data-id="${esc(p.id)}">
@@ -469,7 +477,7 @@
   // (An iPad calls itself a Mac; the touch points tell them apart.)
   const IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-  // Reports go where the app's go (contracts/catalogue.json report_content), with the same reasons and words. Nobody needs the
+  // Reports go where the app's go (contracts/catalogue.json submit_report), with the same reasons and words. Nobody needs the
   // app, or an account, to say that a sticker shows them.
   const REASONS = { copyright: "It's my content / copyright", person: "It shows me or someone without consent",
     hate: "Hateful or abusive", sexual: "Sexual or explicit", minor: "Involves a child", other: "Something else" };
@@ -477,14 +485,19 @@
   const askSend = ask.querySelector(".send"), askShut = ask.querySelector(".shut"), askMore = document.getElementById("ask-more");
   ask.querySelector(".reasons").innerHTML = Object.entries(REASONS).map(([key, words]) =>
     `<label><input type="radio" name="reason" value="${key}" required>${esc(words)}</label>`).join("");
+  const askMail = document.getElementById("ask-mail"), askTicket = ask.querySelector(".ticket"), askCopy = askTicket.querySelector("button");
   let askedAbout = null;
+  askCopy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(askTicket.querySelector("strong").textContent); askCopy.textContent = "Copied!"; }
+    catch { askCopy.textContent = "Couldn't copy"; }
+  });
   function askSay(words) { askSaid.textContent = words; askSaid.hidden = !words; }
   document.addEventListener("click", e => {
     const button = e.target.closest?.("button.report");
     if (!button) return;
     askedAbout = { target_type: button.dataset.type, target_id: button.dataset.id };
     document.getElementById("ask-title").textContent = "Report this " + button.dataset.type;
-    askForm.reset(); askForm.classList.remove("done"); askSay("");
+    askForm.reset(); askForm.classList.remove("done"); askSay(""); askTicket.hidden = true; askCopy.textContent = "Copy";
     askSend.disabled = false; askSend.hidden = false; askShut.textContent = "Cancel";
     ask.showModal();
   });
@@ -493,14 +506,14 @@
     e.preventDefault();
     const about = askedAbout;
     askSend.disabled = true; askSay("Sending…");
-    let sent = false;
+    let sent = false, answer;
     try {
-      const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/report_content`, { method: "POST", headers: { ...H, "Content-Type": "application/json" },
-        body: JSON.stringify({ ...about, reason: new FormData(askForm).get("reason"), details: askMore.value.trim() }) });
-      sent = r.ok;
+      [answer] = await rpc("submit_report", { ...about, reason: new FormData(askForm).get("reason"), details: askMore.value.trim(), contact_email: askMail.value.trim() || null });
+      sent = true;
     } catch {}
     if (about !== askedAbout) return; // closed, and opened for another sticker meanwhile
-    askSay(sent ? "Thanks. We'll review it quickly." : "Couldn't send the report. Check your connection and try again.");
+    askSay(sent ? "Thanks, your report is in. You get an answer within 24 hours" + (askMail.value.trim() ? " by mail." : ".") : "Couldn't send the report. Check your connection and try again.");
+    if (sent && answer) { askTicket.querySelector("strong").textContent = answer.ticket; askTicket.hidden = false; }
     askForm.classList.toggle("done", sent); askSend.hidden = sent; askSend.disabled = false;
     if (sent) { askShut.textContent = "Close"; askShut.focus(); }
   });

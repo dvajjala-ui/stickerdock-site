@@ -10,16 +10,13 @@ The newest fact wins: correct a line instead of adding one below it.
 - 25 Dec, on the live page: every link and all 444 sticker files answered.
 
 ## Open
-- **Sound marks** (task 38). Stickers and packs with sound are marked, and the button plays it on a tap. The browser smoke test passed with a stand-in player. Hearing it on a phone is still open.
+- **Sound marks** (task 38). Stickers and packs with sound are marked, and the button plays it on a tap, never by itself. The browser smoke test passed with a stand-in player. Hearing it on a phone is still open.
+- **Report numbers** (task 48). The website's own Report gives a number. The database's report clock (`20261230000001`) is live; "by mail" becomes true only once report mails are switched on in the database.
 - **No address for takedown requests** (owner). `TAKEDOWN_EMAIL` in `site/contact.js` is empty, so every page only points to the Report button.
-- **Read `site/privacy.html` and `site/terms.html`** (owner): they were rewritten on 24 Dec for accounts, sync and backup. They and `support.html`
-  still say to report "in the app"; the website has its own Report button now. May the text say so?
-- **`site/terms.html` was not really rewritten on 24 Dec** (it still says "Last updated 4 December 2026" and "we don't upload them, and we can't see
-  them"), so it now contradicts the new `site/privacy.html` about accounts, sync and backup. `terms.html:40` also says the vault "never leaves the
-  device", but a backup file can carry it.
-- The pages promise "New ones every day" / "Fresh daily" (`index.html`, `about.html`), but a pack goes public only once a theme has 12 stickers; and
-  they promise adding to a cloned WhatsApp, which is paused and never tried on a phone. Long dashes and "checked for quality" break the word rules.
-- Every page loads its fonts from Google; `site/privacy.html` does not mention it.
+- **Honest pages** (owner, 30 Dec). `privacy.html`, `terms.html`, `support.html` and `about.html` now agree about accounts, sync and backup, and have a part about stickers
+  people send in. Gone: "new ones every day", adding to a cloned WhatsApp, "checked for quality" and long dashes. New: the website's own Report button, and that Google sees a
+  visitor's address through the fonts. Not legal advice; a lawyer has not read them.
+- Every page loads its fonts from Google. Serving them from here would keep visitors' addresses from Google.
 - A page to ask for an account and its data to be deleted. Google Play wants one once the app has accounts.
 - Nobody has yet tapped "Open in the app" on a phone and seen the app open.
 - Not built: a page per pack that search engines can find, a sitemap, a sign-up for testers.
